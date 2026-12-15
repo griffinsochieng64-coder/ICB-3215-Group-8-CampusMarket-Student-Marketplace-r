@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sell an Item | CampusMarket</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="sell">
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-logo">CM</span>
+    <span><strong>CampusMarket</strong><small>Student Marketplace</small></span>
+  </a>
+  <button id="menuToggle" class="menu-toggle">☰</button>
+  <nav id="mainNav">
+    <a href="index.html">Home</a>
+    <a href="sell.html">Sell an Item</a>
+    <a href="wishlist.html">Wishlist</a>
+  </nav>
+</header>
+
+<main class="form-container">
+  <h1>Sell Your Item</h1>
+  <p>Complete the form to list your product.</p>
+
+  <div id="formSuccess" class="success-message hidden"></div>
+
+  <form id="sellForm">
+    <div class="form-group">
+      <label for="itemName">Product name</label>
+      <input id="itemName" type="text" required maxlength="100"
+        placeholder="Example: Scientific Calculator">
+    </div>
+
+    <div class="form-group">
+      <label for="itemCategory">Category</label>
+      <select id="itemCategory" required>
+        <option value="">Select category</option>
+        <option>Electronics</option>
+        <option>Books & Notes</option>
+        <option>Furniture</option>
+        <option>Clothing</option>
+        <option>Hostel Essentials</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="itemPrice">Price (KSh)</label>
+      <input id="itemPrice" type="number" min="1" max="10000000"
+        required placeholder="Enter price">
+    </div>
+
+    <div class="form-group">
+      <label for="itemDescription">Description</label>
+      <textarea id="itemDescription" required maxlength="1000"
+        placeholder="Describe your product"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="sellerName">Your name</label>
+      <input id="sellerName" type="text" required maxlength="80"
+        placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+      <label for="sellerPhone">Kenyan phone number</label>
+      <input id="sellerPhone" type="tel" required
+        placeholder="0712345678">
+    </div>
+
+    <button type="submit" class="button">Publish Product</button>
+  </form>
+</main>
+
+<footer>
+  <strong>CampusMarket</strong>
+  <p>ICB 3215 Group 8 Project</p>
+  <p>© 2026 CampusMarket</p>
+</footer>
+
+</body>
+  </html>
+  
