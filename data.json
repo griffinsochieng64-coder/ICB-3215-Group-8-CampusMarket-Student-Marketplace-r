@@ -1,0 +1,12 @@
+[
+  {
+    "id": "item-1",
+    "name": "Scientific Calculator 1",
+    "category": "Electronics",
+    "price": 337,
+    "description": "Available in good condition and ready for use.",
+    "seller": "Brian",
+    "phone": "0710000001",
+    "icon": "💻"
+  }
+]
