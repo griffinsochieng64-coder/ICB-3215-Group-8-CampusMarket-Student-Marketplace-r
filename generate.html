@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate Products | CampusMarket</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      padding: 25px;
+      color: #172d50;
+    }
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+    }
+    button {
+      background: #17385f;
+      color: white;
+      border: 0;
+      padding: 15px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #status { margin-top: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CampusMarket</h1>
+  <h2>500 Product Generator</h2>
+  <p>Generate sample product data for your student marketplace.</p>
+  <button id="generateButton">Generate and Download data.json</button>
+  <p id="status" aria-live="polite"></p>
+</main>
+
+<script>
+const categories = {
+  "Electronics": [
+    "Scientific Calculator", "Headphones", "Laptop",
+    "USB Flash Drive", "Phone Charger", "Keyboard",
+    "Mouse", "Power Bank", "Smartphone", "Tablet",
+    "Bluetooth Speaker", "Smart Watch", "Monitor",
+    "Printer", "Webcam", "Microphone", "Router",
+    "Memory Card", "Laptop Bag", "Computer Mouse Pad"
+  ],
+  "Books & Notes": [
+    "Programming Textbook", "Mathematics Notes",
+    "Economics Notes", "Physics Textbook",
+    "Database Systems Notes", "Revision Book",
+    "Chemistry Textbook", "Biology Notes",
+    "Accounting Textbook", "Business Studies Notes",
+    "Computer Science Book", "Statistics Notes",
+    "English Dictionary", "Research Methods Book",
+    "Networking Textbook", "Calculus Notes",
+    "Operating Systems Book", "Java Programming Book",
+    "Python Programming Book", "Entrepreneurship Notes"
+  ],
+  "Furniture": [
+    "Study Desk", "Office Chair", "Bookshelf",
+    "Study Table", "Bedside Table", "Wardrobe",
+    "Plastic Chair", "Dining Table", "Shoe Rack",
+    "Computer Desk", "Folding Chair", "Storage Cabinet",
+    "Reading Table", "Book Stand", "Bed Frame",
+    "Mattress", "Drawer Cabinet", "Sofa",
+    "Small Table", "Study Lamp"
+  ],
+  "Clothing": [
+    "Hoodie", "T-Shirt", "Jeans", "Jacket",
+    "Sneakers", "Sweater", "Tracksuit", "Shorts",
+    "School Shirt", "Formal Trousers", "Dress",
+    "Skirt", "Sports Shoes", "Sandals",
+    "Cap", "Socks", "Belt", "Raincoat",
+    "Sports Jersey", "Slippers"
+  ],
+  "Hostel Essentials": [
+    "Floor Mat", "Bedsheet", "Pillow",
+    "Laundry Basket", "Water Bottle", "Bucket",
+    "Mosquito Net", "Blanket", "Towel",
+    "Toothbrush Holder", "Laundry Bag", "Hanger",
+    "Plastic Basin", "Electric Kettle", "Mug",
+    "Plate Set", "Spoon Set", "Food Flask",
+    "Door Mat", "Storage Box"
+  ],
+  "Other": [
+    "Backpack", "Wall Clock", "Umbrella",
+    "Sports Bag", "Water Flask", "Football",
+    "Basketball", "Skipping Rope", "Sunglasses",
+    "Handbag", "Travel Bag", "Wallet",
+    "Bicycle Lock", "Torch", "First Aid Kit",
+    "Rain Boots", "Portable Fan", "Extension Cable",
+    "Notebook", "Calculator Case"
+  ]
+};
+
+const sellers = [
+  "Brian", "Achieng", "Kevin", "Faith", "Mary",
+  "Peter", "Lydia", "Sam", "James", "Grace",
+  "Daniel", "Ann", "John", "Mercy", "David",
+  "Michael", "Susan", "Dennis", "Joy", "Patrick"
+];
+
+const icons = {
+  "Electronics": "💻",
+  "Books & Notes": "📚",
+  "Furniture": "🪑",
+  "Clothing": "👕",
+  "Hostel Essentials": "🧺",
+  "Other": "🛍️"
+};
+
+const descriptions = [
+  "Available in good condition and ready for use.",
+  "Affordable item suitable for university students.",
+  "Well maintained and gently used.",
+  "Good quality item at a student-friendly price.",
+  "Clean item, available for immediate purchase.",
+  "Perfect for everyday campus use.",
+  "A useful item for students living on campus.",
+  "Excellent value for money."
+];
+
+document.getElementById("generateButton").addEventListener("click", () => {
+  const categoryNames = Object.keys(categories);
+  const products = [];
+
+  for (let i = 1; i <= 500; i++) {
+    const category =
+      categoryNames[(i - 1) % categoryNames.length];
+
+    const items = categories[category];
+
+    const itemName =
+      items[
+        Math.floor((i - 1) / categoryNames.length) %
+        items.length
+      ];
+
+    products.push({
+      id: `item-${i}`,
+      name: `${itemName} ${i}`,
+      category,
+      price: 200 + ((i * 137) % 4800),
+      description: descriptions[(i - 1) % descriptions.length],
+      seller: sellers[(i - 1) % sellers.length],
+      phone: `07${String(10000000 + i).slice(-8)}`,
+      icon: icons[category]
+    });
+  }
+
+  const json = JSON.stringify(products, null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "data.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  document.getElementById("status").textContent =
+    "500 products generated. Upload the downloaded data.json to GitHub.";
+});
+</script>
+</body>
+</html>
